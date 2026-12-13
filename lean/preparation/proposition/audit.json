@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With three vertices beyond the center per leg, each leg has one center edge and two internal edges, giving three edges as required.",
+      "clause": "spider-construction",
+      "conclusion": "The center has one edge to the first vertex of each leg, and the remaining edges join consecutive vertices on the same leg.",
+      "definitions": "The left summand represents the single center. The product in the right summand selects a leg and a vertex along that leg.",
+      "dependencies": "The model uses finite index types and a simple undirected graph. Path structure and size follow directly from the adjacency relation.",
+      "hypotheses": "The paper defines regular spiders for positive lengths and at least three legs. Both conjecture clauses use lengths at least three.",
+      "nonvacuity": "At the smallest conjectured length and leg count, the model provides one center and nine noncentral vertices with nine edges.",
+      "quantifiers": "One spider is constructed for each pair of leg length and leg count in the source range, with the length repeated for each leg.",
+      "scope_and_credit": "This is Lau's regular spider from the introduction, with graph order and size determined by the length and leg count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of the interval are included. Each unordered edge occupies one slot even when it is incident with two vertices.",
+      "clause": "total-labeling",
+      "conclusion": "The equivalence enforces that each integer in the closed interval occurs exactly once across the combined set of vertices and edges.",
+      "definitions": "The disjoint sum keeps vertex labels and edge labels in distinct slots, and the closed natural interval is the complete labeling palette.",
+      "dependencies": "The only inputs are the finite graph carrier and its edge set. The graph determines the label interval through their cardinalities.",
+      "hypotheses": "Graph order and size are the finite cardinalities of the vertex type and the set of unordered edges. Their sum is the upper endpoint.",
+      "nonvacuity": "The palette has one slot per vertex or edge. Lau cites the general existence of admissible total labelings in Theorem One dot One.",
+      "quantifiers": "For any fixed finite graph under consideration, a candidate labeling is one equivalence defined over every vertex and every edge.",
+      "scope_and_credit": "The definition matches Lau's total labeling convention in Section One and gives the palette for the two clauses of his conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf contributes exactly one incident edge label in addition to its own label. At the center the sum contains one edge per leg.",
+      "clause": "weight-and-locality",
+      "conclusion": "Adjacent vertices must have unequal weights. The calculation counts a given edge once in the weight at each of its two endpoints.",
+      "definitions": "The weight adds the vertex label and the sum of labels of the incident unordered edges selected from the finite edge set.",
+      "dependencies": "The weight and adjacency condition use the preceding total label equivalence and the simple graph incidence set.",
+      "hypotheses": "The two vertex weights compared in the local condition are computed using the same labeling. The graph adjacency premise selects the pair.",
+      "nonvacuity": "Every spider in scope has center edges and edges along its legs, so adjacency imposes genuine restrictions on permissible labelings.",
+      "quantifiers": "Weights are defined for each vertex and one chosen labeling. The local condition is imposed on every pair of adjacent vertices.",
+      "scope_and_credit": "The weight rule comes from Lau's introduction and includes both the vertex label and the incident edge labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target uses the same minimum predicate for two and for three. Simultaneous attainment and lower bounds force a unique minimum.",
+      "clause": "exact-minimum",
+      "conclusion": "The predicate establishes equality with the least attainable weight count by requiring a universally valid lower bound and a witness at that bound.",
+      "definitions": "The image of the vertex universe under the weight function counts each distinct weight once. The minimum predicate pairs a lower bound with attainment.",
+      "dependencies": "This definition uses only finite vertex weights and admissible total labelings. Lau's Theorem One dot One supplies background existence.",
+      "hypotheses": "Both the lower bound and the attaining witness use admissibility for the same finite graph, with the same weight and adjacency conditions.",
+      "nonvacuity": "The existential conjunct requires an actual admissible labeling with the specified count, even if the universal lower bound is automatic.",
+      "quantifiers": "For each candidate number the lower bound ranges over all admissible labelings of the fixed graph, and attainment quantifies over one such labeling.",
+      "scope_and_credit": "Lau's source defines the minimum over distinct vertex weights. The frozen encoding expresses that definition for both numbers used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Leg length three is included. If a positive threshold is below three, the leg counts begin at three. Equality with the threshold is included.",
+      "clause": "eventual-exact-three",
+      "conclusion": "For every leg count at or above the threshold within the spider domain, the exact local antimagic total chromatic number is three.",
+      "definitions": "The graph is the regular spider at the chosen length and leg count. The value three is expressed as both a lower bound and an attainment witness.",
+      "dependencies": "The statement uses the spider and exact minimum definitions. Lau's Theorem Two dot Six covers the odd lengths within this universal quantifier.",
+      "hypotheses": "Leg length and leg count are natural numbers because their source lower bounds are three. A tested leg count must also reach the chosen threshold.",
+      "nonvacuity": "For each proposed positive threshold there are infinitely many natural leg counts at or above both that threshold and three.",
+      "quantifiers": "Each integer leg length at least three has its own positive threshold, followed by a universal quantifier over admissible leg counts.",
+      "scope_and_credit": "This is the first sentence of Lau's Conjecture Three dot Two. The supplied results leave the eventual claim for even lengths unresolved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The odd subfamily starts at index two, giving leg length three and an inclusive upper bound of twenty five for the threshold.",
+      "clause": "odd-threshold-bound",
+      "conclusion": "There exists a positive threshold at most fifteen times the index minus five, and the minimum is exactly three at every admissible leg count reaching it.",
+      "definitions": "Twice the index minus one is the odd leg length. The threshold upper bound is fifteen times the index minus five.",
+      "dependencies": "The threshold refers to the first sentence's eventual equality specialized to odd lengths. Theorem Two dot Six gives a witness at the stated upper bound.",
+      "hypotheses": "The index is at least two, so the odd length is at least three and both subtractions in natural arithmetic agree with integer arithmetic.",
+      "nonvacuity": "For each allowed index, the bound itself is positive and every natural leg count at least that bound lies in the spider domain.",
+      "quantifiers": "Every integer index at least two determines an odd leg length and may choose a positive threshold for all larger admissible leg counts.",
+      "scope_and_credit": "The parenthetical threshold in Lau's second sentence is attributed to Lau and is covered by his Theorem Two dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any possible two-weight case is below the chosen threshold. With Lau's bound it lies between three and fifteen times the index minus six.",
+      "clause": "odd-finite-two-cases",
+      "conclusion": "Only finitely many admissible leg counts can have exact minimum two at each fixed odd leg length.",
+      "definitions": "The set contains precisely the leg counts at least three for which the exact minimum predicate holds with value two.",
+      "dependencies": "A graph has a unique exact minimum by lower bound and attainment. Theorem Two dot Six gives eventual three, which bounds the two-weight set.",
+      "hypotheses": "Leg counts obey the original spider domain. The same odd length also has a positive bounded threshold for the eventual value three.",
+      "nonvacuity": "A finite exception set may be empty. The set is defined by an exact two-weight minimum and allows every admissible leg count below the threshold.",
+      "quantifiers": "For each fixed index at least two, finiteness concerns a separate set of natural leg counts for that single odd length.",
+      "scope_and_credit": "These are the finite exceptions in Lau's second sentence. His Problem Three dot Five independently asks for exact values within the smaller range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9309241b9317b33ef9eff468a4a0e6bc53482e59140ec15f4676337c1147bcb0",
+  "repository": "lean4human/L4H-20261213-202550-AB8F-RegularSpiderEventualLocalAntimagicTotalNumberThree",
+  "reviewer_operation": "site-review-XAMSJnTTSGK-ychAvLVIn594o0sZh8LVrSALYGQEgLg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lau's Conjecture Three dot Two consists of two sentences. The frozen statement and target cover the first sentence's eventual exact minimum and the second sentence's odd-length finiteness claim and bounded threshold. The spider convention and total labeling definitions come from Section One. Lau's Theorem Two dot Six proves the odd-length case, including its explicit threshold, which confines the two-weight cases to the finite interval below that bound. The separate exact-value questions in Problem Three dot Five and the unicyclic conjecture on the same page have their own source coordinates.",
+  "source_digest": "faa2d4d87aef034e1572f8f2ece116d9b0af015e2522adf863af28f9b6c79820",
+  "target_id": "proposition"
+}

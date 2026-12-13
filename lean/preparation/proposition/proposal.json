@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $\\operatorname{Sp}(a^{[k]})$ is a finite simple tree obtained from $k$ disjoint paths of $a$ edges each by identifying one endpoint of each path into one central vertex. It has $p=ak+1$ vertices and $q=ak$ edges.",
+      "id": "spider-construction",
+      "lean_fragment": "abbrev LauSpiderVertex (a k : ℕ) := Unit ⊕ (Fin k × Fin a)\n\nprivate def lauSpiderAdj (a k : ℕ) : LauSpiderVertex a k → LauSpiderVertex a k → Prop\n  | .inl _, .inl _ => False\n  | .inl _, .inr v => v.2.val = 0\n  | .inr u, .inl _ => u.2.val = 0\n  | .inr u, .inr v =>\n    u.1 = v.1 ∧ (u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val)\n\n/-- The center joins the first vertex of each leg. The leg index is fixed along each path. -/\ndef lauSpider (a k : ℕ) : SimpleGraph (LauSpiderVertex a k) where\n  Adj := lauSpiderAdj a k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A local antimagic total labeling of a graph $G$ is a bijection $h$ from the disjoint union of $V(G)$ and $E(G)$ to $\\{1,\\dots,p+q\\}$.",
+      "id": "total-labeling",
+      "lean_fragment": "abbrev LauLATLabeling {V : Type} (G : SimpleGraph V) :=\n  (V ⊕ G.edgeSet) ≃ Set.Icc (1 : ℕ) (Nat.card V + Nat.card G.edgeSet)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weight at a vertex $v$ is $w_h(v)=h(v)+\\sum_{e\\ni v}h(e)$. Adjacent vertices must have distinct weights.",
+      "id": "weight-and-locality",
+      "lean_fragment": "noncomputable def lauLATWeight {V : Type} [Finite V] (G : SimpleGraph V)\n    (L : LauLATLabeling G) (v : V) : ℕ := by\n  classical\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  exact (L (.inl v)).val +\n    ∑ e ∈ (Finset.univ : Finset G.edgeSet).filter (fun e => e.val ∈ G.incidenceSet v),\n      (L (.inr e)).val\n\ndef lauLATLocal {V : Type} [Finite V] (G : SimpleGraph V) (L : LauLATLabeling G) : Prop :=\n  ∀ u v, G.Adj u v → lauLATWeight G L u ≠ lauLATWeight G L v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\chi_{\\mathrm{lat}}(G)$ is the minimum number of distinct vertex weights among all such labelings.",
+      "id": "exact-minimum",
+      "lean_fragment": "noncomputable def lauLATCount {V : Type} [Finite V] (G : SimpleGraph V)\n    (L : LauLATLabeling G) : ℕ := by\n  classical\n  letI : Fintype V := Fintype.ofFinite V\n  exact (Finset.univ.image (lauLATWeight G L)).card\n\n/-- The exact minimum is a lower bound on every admissible labeling and is attained. -/\ndef lauHasLATNumber {V : Type} [Finite V] (G : SimpleGraph V) (m : ℕ) : Prop :=\n  (∀ L : LauLATLabeling G, lauLATLocal G L → m ≤ lauLATCount G L) ∧\n  ∃ L : LauLATLabeling G, lauLATLocal G L ∧ lauLATCount G L = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $a\\ge 3$, does there exist a positive integer $k_0(a)$ such that $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}(a^{[k]}))=3$ for every integer $k\\ge 3$ with $k\\ge k_0(a)$?",
+      "id": "eventual-exact-three",
+      "lean_fragment": "    (∀ a : ℕ, 3 ≤ a →\n      ∃ k₀ : ℕ, 0 < k₀ ∧\n        ∀ k : ℕ, 3 ≤ k → k₀ ≤ k → lauHasLATNumber (lauSpider a k) 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Moreover, for each integer $n\\ge 2$, the conjecture states that the set of integers $k\\ge 3$ with $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}((2n-1)^{[k]}))=2$ is finite and that one may choose $k_0(2n-1)\\le 15n-5$.",
+      "id": "odd-threshold-bound",
+      "lean_fragment": "    (∀ n : ℕ, 2 ≤ n →\n      ∃ k₀ : ℕ, 0 < k₀ ∧ k₀ ≤ 15 * n - 5 ∧\n        (∀ k : ℕ, 3 ≤ k → k₀ ≤ k → lauHasLATNumber (lauSpider (2 * n - 1) k) 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Moreover, for each integer $n\\ge 2$, the conjecture states that the set of integers $k\\ge 3$ with $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}((2n-1)^{[k]}))=2$ is finite and that one may choose $k_0(2n-1)\\le 15n-5$.",
+      "id": "odd-finite-two-cases",
+      "lean_fragment": "    (∀ n : ℕ, 2 ≤ n →\n      ∃ k₀ : ℕ, 0 < k₀ ∧ k₀ ≤ 15 * n - 5 ∧\n        (∀ k : ℕ, 3 ≤ k → k₀ ≤ k → lauHasLATNumber (lauSpider (2 * n - 1) k) 3) ∧\n        Set.Finite {k : ℕ | 3 ≤ k ∧ lauHasLATNumber (lauSpider (2 * n - 1) k) 2})",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27e5465282d4adaf0957a781f04344a7f5a17ce8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records eventual equality at three for every allowed fixed leg length, with an explicit upper bound on the threshold for odd lengths and only finitely many leg counts with minimum two for each such length.",
+      "credit": "Gee-Choon Lau proposed both sentences in the first version of his preprint. His Theorem Two dot Six proves the eventual claim for odd lengths and yields their threshold bound and finite exceptions.",
+      "motivation": "Lau's construction gives an exact minimum of three vertex weights for enough legs of each fixed odd length. The conjecture asks whether this eventual behavior extends to every fixed length of at least three.",
+      "statement": "For every integer $a\\ge 3$, does there exist a positive integer $k_0(a)$ such that $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}(a^{[k]}))=3$ for every integer $k\\ge 3$ with $k\\ge k_0(a)$?\n\nMoreover, for each integer $n\\ge 2$, the conjecture states that the set of integers $k\\ge 3$ with $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}((2n-1)^{[k]}))=2$ is finite and that one may choose $k_0(2n-1)\\le 15n-5$.",
+      "title": "Eventual Local Antimagic Total Chromatic Number Three for Regular Spiders"
+    },
+    "zh": {
+      "contribution": "形式化命题保留了每种固定腿长的最终精确值，并明确记录了奇数腿长的阈值上界，以及每种奇数腿长中最小值为二的腿数只有有限多个。",
+      "credit": "猜想的两句话均由 Gee-Choon Lau 在预印本第一版提出。他在定理二点六中证明了奇数腿长的最终精确值，并由此得到阈值上界及二权值例外的有限性。",
+      "motivation": "Lau 的构造表明，每种固定奇数腿长在腿数足够大时，所需的顶点权值种数恰为三。猜想询问这一结论能否推广到所有至少为三的固定腿长。",
+      "statement": "对每个整数 $a\\ge 3$，是否存在正整数 $k_0(a)$，使每个满足 $k\\ge 3$ 且 $k\\ge k_0(a)$ 的整数 $k$ 都有 $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}(a^{[k]}))=3$？\n\n此外，猜想断言，对每个整数 $n\\ge 2$，使 $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}((2n-1)^{[k]}))=2$ 的整数 $k\\ge 3$ 只有有限多个，且可选取 $k_0(2n-1)\\le 15n-5$。",
+      "title": "等长腿蜘蛛图的局部反魔术全染色数最终为三"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-202550-AB8F-RegularSpiderEventualLocalAntimagicTotalNumberThree",
+  "review_scope": {
+    "boundary_cases": "The starting leg length and count are both three. The odd index starts at two. The threshold is inclusive and no truncation arises in the odd length or threshold arithmetic.",
+    "correspondence": {
+      "conclusion": "There is an eventual exact minimum of three for every allowed leg length. For each fixed odd length a bounded threshold suffices and the set of exact two-weight cases is finite.",
+      "correspondence": "The first Lean conjunct introduces a positive threshold for each length. The second specializes eventual equality to odd lengths with the source bound and includes the finite exception set.",
+      "definitions": "The center and equally long paths, the bijection on vertex and edge slots, incident weights and the attained minimum agree with the source definitions.",
+      "hypotheses": "Leg lengths start at three and the source spider convention gives at least three legs. An odd length is indexed by an integer of at least two.",
+      "reviewer": "site-review-XAMSJnTTSGK-ychAvLVIn594o0sZh8LVrSALYGQEgLg",
+      "scope": "The scope is the complete stated conjecture. Theorem Two dot Six settles its odd subfamily, and Problem Three dot Five records separate exact-value questions.",
+      "source_statement": "Both sentences of Lau's Conjecture Three dot Two on page thirteen are represented, including the parenthetical bound on the odd-length threshold."
+    },
+    "dependencies": "The source supplies the definitions in Section One and cites a theorem on existence of total labelings. Lau's Theorem Two dot Six supplies the odd-length result and its explicit threshold.",
+    "domains": "The graph is finite, simple and loopless, with legs indexed by the leg count and noncentral positions indexed by the leg length. The positive source ranges are represented by naturals with their lower bounds.",
+    "nonvacuity": "There are infinitely many admissible leg counts at or above any proposed positive threshold. Each exact number also requires an admissible labeling witnessing the stated count.",
+    "preparer": "site-publication-27e5465282d4adaf0957a781f04344a7f5a17ce8",
+    "reviewer": "site-review-XAMSJnTTSGK-ychAvLVIn594o0sZh8LVrSALYGQEgLg",
+    "source_sha256": "faa2d4d87aef034e1572f8f2ece116d9b0af015e2522adf863af28f9b6c79820",
+    "target_digest": "b67ff4a288c747179b8457e1ab9619a785b1738db717fcf38580e010fc7eb736"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gee-Choon Lau"
+    ],
+    "locator": "Page 13, Section 3, Conjecture 3.2, both sentences.",
+    "path": "README.md",
+    "prior_credit": "Gee-Choon Lau proved the eventual exact value three for every fixed odd leg length in Theorem 2.6, pages 9–10. The theorem also yields the threshold bound and finiteness of the two-weight cases in the second sentence of Conjecture 3.2.",
+    "revision": "27e5465282d4adaf0957a781f04344a7f5a17ce8",
+    "sha256": "faa2d4d87aef034e1572f8f2ece116d9b0af015e2522adf863af28f9b6c79820"
+  },
+  "source_digest": "faa2d4d87aef034e1572f8f2ece116d9b0af015e2522adf863af28f9b6c79820",
+  "sources": {
+    "README.md": {
+      "sha256": "faa2d4d87aef034e1572f8f2ece116d9b0af015e2522adf863af28f9b6c79820"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev LauSpiderVertex (a k : ℕ) := Unit ⊕ (Fin k × Fin a)\n\nprivate def lauSpiderAdj (a k : ℕ) : LauSpiderVertex a k → LauSpiderVertex a k → Prop\n  | .inl _, .inl _ => False\n  | .inl _, .inr v => v.2.val = 0\n  | .inr u, .inl _ => u.2.val = 0\n  | .inr u, .inr v =>\n    u.1 = v.1 ∧ (u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val)\n\n/-- The center joins the first vertex of each leg. The leg index is fixed along each path. -/\ndef lauSpider (a k : ℕ) : SimpleGraph (LauSpiderVertex a k) where\n  Adj := lauSpiderAdj a k\n  symm := ⟨by\n    intro u v h\n    cases u <;> cases v\n    · exact h\n    · exact h\n    · exact h\n    · simp only [lauSpiderAdj] at h ⊢\n      exact ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨by\n    intro u h\n    cases u with\n    | inl root => exact h\n    | inr v =>\n      change v.1 = v.1 ∧ (v.2.val + 1 = v.2.val ∨ v.2.val + 1 = v.2.val) at h\n      have hStep := h.2\n      omega⟩\n\nabbrev LauLATLabeling {V : Type} (G : SimpleGraph V) :=\n  (V ⊕ G.edgeSet) ≃ Set.Icc (1 : ℕ) (Nat.card V + Nat.card G.edgeSet)\n\nnoncomputable def lauLATWeight {V : Type} [Finite V] (G : SimpleGraph V)\n    (L : LauLATLabeling G) (v : V) : ℕ := by\n  classical\n  letI : Fintype G.edgeSet := Fintype.ofFinite _\n  exact (L (.inl v)).val +\n    ∑ e ∈ (Finset.univ : Finset G.edgeSet).filter (fun e => e.val ∈ G.incidenceSet v),\n      (L (.inr e)).val\n\ndef lauLATLocal {V : Type} [Finite V] (G : SimpleGraph V) (L : LauLATLabeling G) : Prop :=\n  ∀ u v, G.Adj u v → lauLATWeight G L u ≠ lauLATWeight G L v\n\nnoncomputable def lauLATCount {V : Type} [Finite V] (G : SimpleGraph V)\n    (L : LauLATLabeling G) : ℕ := by\n  classical\n  letI : Fintype V := Fintype.ofFinite V\n  exact (Finset.univ.image (lauLATWeight G L)).card\n\n/-- The exact minimum is a lower bound on every admissible labeling and is attained. -/\ndef lauHasLATNumber {V : Type} [Finite V] (G : SimpleGraph V) (m : ℕ) : Prop :=\n  (∀ L : LauLATLabeling G, lauLATLocal G L → m ≤ lauLATCount G L) ∧\n  ∃ L : LauLATLabeling G, lauLATLocal G L ∧ lauLATCount G L = m\n\ndef wishpool_target_prop : Prop :=\n    (∀ a : ℕ, 3 ≤ a →\n      ∃ k₀ : ℕ, 0 < k₀ ∧\n        ∀ k : ℕ, 3 ≤ k → k₀ ≤ k → lauHasLATNumber (lauSpider a k) 3) ∧\n    (∀ n : ℕ, 2 ≤ n →\n      ∃ k₀ : ℕ, 0 < k₀ ∧ k₀ ≤ 15 * n - 5 ∧\n        (∀ k : ℕ, 3 ≤ k → k₀ ≤ k → lauHasLATNumber (lauSpider (2 * n - 1) k) 3) ∧\n        Set.Finite {k : ℕ | 3 ≤ k ∧ lauHasLATNumber (lauSpider (2 * n - 1) k) 2})\n",
+    "state": "preparing",
+    "target_digest": "b67ff4a288c747179b8457e1ab9619a785b1738db717fcf38580e010fc7eb736"
+  },
+  "target_id": "proposition"
+}
