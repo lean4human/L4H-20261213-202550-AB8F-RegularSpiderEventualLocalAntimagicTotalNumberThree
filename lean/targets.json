@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-202550-AB8F-RegularSpiderEventualLocalAntimagicTotalNumberThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b67ff4a288c747179b8457e1ab9619a785b1738db717fcf38580e010fc7eb736",
+      "source": {
+        "revision": "27e5465282d4adaf0957a781f04344a7f5a17ce8",
+        "path": "README.md",
+        "sha256": "faa2d4d87aef034e1572f8f2ece116d9b0af015e2522adf863af28f9b6c79820",
+        "authors": [
+          "Gee-Choon Lau"
+        ],
+        "locator": "Page 13, Section 3, Conjecture 3.2, both sentences.",
+        "prior_credit": "Gee-Choon Lau proved the eventual exact value three for every fixed odd leg length in Theorem 2.6, pages 9–10. The theorem also yields the threshold bound and finiteness of the two-weight cases in the second sentence of Conjecture 3.2."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $a\\ge 3$, does there exist a positive integer $k_0(a)$ such that $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}(a^{[k]}))=3$ for every integer $k\\ge 3$ with $k\\ge k_0(a)$?\n\nMoreover, for each integer $n\\ge 2$, the conjecture states that the set of integers $k\\ge 3$ with $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}((2n-1)^{[k]}))=2$ is finite and that one may choose $k_0(2n-1)\\le 15n-5$.",
+          "title": "Eventual Local Antimagic Total Chromatic Number Three for Regular Spiders",
+          "value": "The target asks whether every fixed leg length eventually forces an exact minimum of three vertex weights. Theorem 2.6 settles odd leg lengths. The even leg lengths remain the unresolved part in the cited preprint."
+        },
+        "zh": {
+          "statement": "对每个整数 $a\\ge 3$，是否存在正整数 $k_0(a)$，使每个满足 $k\\ge 3$ 且 $k\\ge k_0(a)$ 的整数 $k$ 都有 $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}(a^{[k]}))=3$？\n\n此外，猜想断言，对每个整数 $n\\ge 2$，使 $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}((2n-1)^{[k]}))=2$ 的整数 $k\\ge 3$ 只有有限多个，且可选取 $k_0(2n-1)\\le 15n-5$。",
+          "title": "等长腿蜘蛛图的局部反魔术全染色数最终为三",
+          "value": "命题询问每种固定腿长是否在腿数充分大时都恰需三种顶点权值。定理 2.6 已解决奇腿长情形。原预印本尚未解决偶腿长情形。"
+        }
+      }
+    }
+  }
 }
