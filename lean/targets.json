@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b67ff4a288c747179b8457e1ab9619a785b1738db717fcf38580e010fc7eb736",
-      "source": {
-        "revision": "27e5465282d4adaf0957a781f04344a7f5a17ce8",
-        "path": "README.md",
-        "sha256": "faa2d4d87aef034e1572f8f2ece116d9b0af015e2522adf863af28f9b6c79820",
-        "authors": [
-          "Gee-Choon Lau"
-        ],
-        "locator": "Page 13, Section 3, Conjecture 3.2, both sentences.",
-        "prior_credit": "Gee-Choon Lau proved the eventual exact value three for every fixed odd leg length in Theorem 2.6, pages 9–10. The theorem also yields the threshold bound and finiteness of the two-weight cases in the second sentence of Conjecture 3.2."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $a\\ge 3$, does there exist a positive integer $k_0(a)$ such that $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}(a^{[k]}))=3$ for every integer $k\\ge 3$ with $k\\ge k_0(a)$?\n\nMoreover, for each integer $n\\ge 2$, the conjecture states that the set of integers $k\\ge 3$ with $\\chi_{\\mathrm{lat}}(\\operatorname{Sp}((2n-1)^{[k]}))=2$ is finite and that one may choose $k_0(2n-1)\\le 15n-5$.",
@@ -35,7 +23,43 @@
           "title": "等长腿蜘蛛图的局部反魔术全染色数最终为三",
           "value": "命题询问每种固定腿长是否在腿数充分大时都恰需三种顶点权值。定理 2.6 已解决奇腿长情形。原预印本尚未解决偶腿长情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The starting leg length and count are both three. The odd index starts at two. The threshold is inclusive and no truncation arises in the odd length or threshold arithmetic.",
+        "correspondence": {
+          "conclusion": "There is an eventual exact minimum of three for every allowed leg length. For each fixed odd length a bounded threshold suffices and the set of exact two-weight cases is finite.",
+          "correspondence": "The first Lean conjunct introduces a positive threshold for each length. The second specializes eventual equality to odd lengths with the source bound and includes the finite exception set.",
+          "definitions": "The center and equally long paths, the bijection on vertex and edge slots, incident weights and the attained minimum agree with the source definitions.",
+          "hypotheses": "Leg lengths start at three and the source spider convention gives at least three legs. An odd length is indexed by an integer of at least two.",
+          "reviewer": "site-review-XAMSJnTTSGK-ychAvLVIn594o0sZh8LVrSALYGQEgLg",
+          "scope": "The scope is the complete stated conjecture. Theorem Two dot Six settles its odd subfamily, and Problem Three dot Five records separate exact-value questions.",
+          "source_statement": "Both sentences of Lau's Conjecture Three dot Two on page thirteen are represented, including the parenthetical bound on the odd-length threshold."
+        },
+        "dependencies": "The source supplies the definitions in Section One and cites a theorem on existence of total labelings. Lau's Theorem Two dot Six supplies the odd-length result and its explicit threshold.",
+        "domains": "The graph is finite, simple and loopless, with legs indexed by the leg count and noncentral positions indexed by the leg length. The positive source ranges are represented by naturals with their lower bounds.",
+        "evidence": {
+          "audit_sha256": "e5127e993a8a8651e97f12824f072e4c056c477e6192ced5f6538936add36724",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9309241b9317b33ef9eff468a4a0e6bc53482e59140ec15f4676337c1147bcb0"
+        },
+        "nonvacuity": "There are infinitely many admissible leg counts at or above any proposed positive threshold. Each exact number also requires an admissible labeling witnessing the stated count.",
+        "preparer": "site-publication-27e5465282d4adaf0957a781f04344a7f5a17ce8",
+        "reviewer": "site-review-XAMSJnTTSGK-ychAvLVIn594o0sZh8LVrSALYGQEgLg",
+        "source_sha256": "faa2d4d87aef034e1572f8f2ece116d9b0af015e2522adf863af28f9b6c79820",
+        "target_digest": "b67ff4a288c747179b8457e1ab9619a785b1738db717fcf38580e010fc7eb736"
+      },
+      "source": {
+        "authors": [
+          "Gee-Choon Lau"
+        ],
+        "locator": "Page 13, Section 3, Conjecture 3.2, both sentences.",
+        "path": "README.md",
+        "prior_credit": "Gee-Choon Lau proved the eventual exact value three for every fixed odd leg length in Theorem 2.6, pages 9–10. The theorem also yields the threshold bound and finiteness of the two-weight cases in the second sentence of Conjecture 3.2.",
+        "revision": "27e5465282d4adaf0957a781f04344a7f5a17ce8",
+        "sha256": "faa2d4d87aef034e1572f8f2ece116d9b0af015e2522adf863af28f9b6c79820"
+      },
+      "state": "ready",
+      "target_digest": "b67ff4a288c747179b8457e1ab9619a785b1738db717fcf38580e010fc7eb736"
     }
   }
 }
